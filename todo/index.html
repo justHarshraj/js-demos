@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Tasks</h1>
+            <div class="task-stats">
+                <span id="task-counter">0 tasks remaining</span>
+            </div>
+        </header>
+
+        <section class="add-task-section">
+            <form id="task-form">
+                <div class="input-group">
+                    <input type="text" id="task-input" placeholder="What needs to be done?" autocomplete="off">
+                </div>
+                <div class="task-options">
+                    <div class="option-group">
+                        <i class="fa-regular fa-calendar"></i>
+                        <input type="date" id="task-date">
+                    </div>
+                    <div class="option-group">
+                        <i class="fa-solid fa-flag"></i>
+                        <select id="task-priority">
+                            <option value="none" selected>Priority</option>
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-add"><i class="fa-solid fa-plus"></i></button>
+                </div>
+            </form>
+        </section>
+
+        <section class="filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="active">Active</button>
+            <button class="filter-btn" data-filter="completed">Completed</button>
+        </section>
+
+        <section class="task-list-container">
+            <ul id="task-list">
+                <!-- Tasks will be injected here via JS -->
+            </ul>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
